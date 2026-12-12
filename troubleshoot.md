@@ -36,7 +36,7 @@ Every problem hit while building/running DeepSearch, with cause and the fix that
 - **Cause:** License pasted incompletely; placeholders left without explanation.
 - **Fix:** License replaced with the complete standard MIT text (`Copyright (c) 2026 phuchungbhutia`); README/Troubleshooting now state plainly that the placeholders are intentional and where to supply your own key.
 
-### 7.1 Wrong active `gh` account on a multi-account machine
+### 7.2 Wrong active `gh` account on a multi-account machine
 - **Problem:** `gh auth status` showed the owner account `phuchungbhutia` with `Active account: false` (another account was active), so pushes could have gone to the wrong identity or failed with 403.
 - **Cause:** This machine has more than one logged-in GitHub account; `gh` only uses the active one.
 - **Fix:** `gh auth switch --user phuchungbhutia`, then confirm with `gh auth status` (owner = Active: true) and `gh api user --jq .login` before any push.
