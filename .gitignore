@@ -13,3 +13,6 @@ Thumbs.db
 # Sensitive data
 config.js
 .env
+
+# Added by repo audit (2026-12-12)
+*.log

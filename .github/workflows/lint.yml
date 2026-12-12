@@ -1,0 +1,23 @@
+name: lint
+on:
+  push:
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Smoke test proxy parameter validation
+        run: |
+          node server.js & echo $! > /tmp/proxy.pid
+          sleep 2
+          code=$(curl -s -o /tmp/resp.json -w "%{http_code}" "http://127.0.0.1:3000/api/search?q=test" || true)
+          kill $(cat /tmp/proxy.pid) || true
+          echo "HTTP $code"; cat /tmp/resp.json; echo
+          test "$code" = "400"
