@@ -4,7 +4,7 @@ class SearchController {
         this.history = JSON.parse(localStorage.getItem('searchHistory')) || [];
         this.apiKey = 'YOUR_GOOGLE_API_KEY'; // Replace with your Google API key
         this.cx = 'YOUR_SEARCH_ENGINE_ID'; // Replace with your Search Engine ID
-        this.proxyUrl = 'http://localhost:3000/api/search'; // Proxy server URL
+        this.proxyUrl = window.DEEPSEARCH_PROXY_URL || 'http://localhost:3000/api/search'; // Proxy server URL (override via window.DEEPSEARCH_PROXY_URL)
         this.initEventListeners();
         this.renderHistory();
     }
